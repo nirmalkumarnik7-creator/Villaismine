@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Office of Records &mdash; Confirmation Notice</title>
+<style>
+  :root{
+    --ink:#1b1a17;
+    --paper:#f4efe2;
+    --line:#c9bfa8;
+    --seal:#7c3b2e;
+    --moss:#4d5f43;
+    --gold:#a9822f;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+
+  body{
+    background:var(--paper);
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(28,26,23,0.025) 40px),
+      radial-gradient(circle at 50% 0%, rgba(169,130,47,0.08), transparent 55%);
+    color:var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    padding:3rem 1.5rem 2rem;
+  }
+
+  .letterhead{
+    width:min(640px, 92vw);
+    text-align:center;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:1.4rem;
+    margin-bottom:2.2rem;
+  }
+
+  .seal{
+    width:46px;
+    height:46px;
+    margin:0 auto 0.8rem;
+    border:2px solid var(--seal);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family: Georgia, serif;
+    font-size:0.65rem;
+    letter-spacing:0.05em;
+    color:var(--seal);
+  }
+
+  .org{
+    font-size:0.72rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--moss);
+    margin-bottom:0.35rem;
+  }
+
+  .doc-id{
+    font-size:0.7rem;
+    color:#8a8378;
+    font-style:italic;
+  }
+
+  h1{
+    font-size:clamp(1.6rem, 4.6vw, 2.5rem);
+    font-weight:400;
+    text-align:center;
+    max-width:26ch;
+    margin:0 0 0.6rem 0;
+    line-height:1.3;
+  }
+
+  .subtext{
+    text-align:center;
+    max-width:44ch;
+    color:#5a544a;
+    font-size:0.95rem;
+    line-height:1.6;
+    margin-bottom:2.6rem;
+  }
+
+  .stage{
+    position:relative;
+    width:min(560px, 90vw);
+    height:170px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:2rem;
+  }
+
+  button{
+    font-family:inherit;
+    font-size:1rem;
+    padding:0.85em 2.3em;
+    border-radius:3px;
+    cursor:pointer;
+    letter-spacing:0.03em;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  #yes{
+    background:var(--ink);
+    color:var(--paper);
+    border:1px solid var(--ink);
+  }
+
+  #yes:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(28,26,23,0.25);
+  }
+
+  #no{
+    background:transparent;
+    color:var(--seal);
+    border:1px solid var(--seal);
+    position:absolute;
+    left:calc(50% + 6rem);
+    top:50%;
+    transform:translate(0,-50%);
+  }
+
+  .hint{
+    margin-top:2.2rem;
+    font-size:0.82rem;
+    color:#8a8378;
+    font-style:italic;
+    min-height:1.2em;
+  }
+
+  footer{
+    margin-top:auto;
+    padding-top:2.5rem;
+    font-size:0.68rem;
+    letter-spacing:0.05em;
+    color:#a39c8c;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+  <div class="letterhead">
+    <div class="seal">O.R.</div>
+    <div class="org">Office of Records &middot; Public Confirmation Division</div>
+    <div class="doc-id">Reference No. CN&ndash;2026&ndash;0815</div>
+  </div>
+
+  <h1>Do you confirm and consent to proceed?</h1>
+  <p class="subtext">This notice requires a single response. Please indicate your decision below to finalize this record.</p>
+
+  <div class="stage" id="stage">
+    <button id="yes">Yes, I Confirm</button>
+    <button id="no">No</button>
+  </div>
+
+  <div class="hint" id="hint">&nbsp;</div>
+
+  <footer>Office of Records &nbsp;&bull;&nbsp; This is an unofficial, illustrative notice</footer>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const stage = document.getElementById('stage');
+    const hint = document.getElementById('hint');
+    let dodges = 0;
+
+    const hints = [
+      "The request could not be processed at that location.",
+      "Still unable to process.",
+      "The record does not appear to support that response.",
+      "Only one response remains available.",
+      "This record is effectively already decided."
+    ];
+
+    function moveNoButton(){
+      const stageRect = stage.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = stageRect.width - btnRect.width;
+      const maxY = stageRect.height - btnRect.height;
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.style.transform = 'none';
+      dodges++;
+      hint.textContent = hints[Math.min(dodges - 1, hints.length - 1)];
+    }
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('touchstart', function(e){
+      e.preventDefault();
+      moveNoButton();
+    }, {passive:false});
+    noBtn.addEventListener('focus', moveNoButton);
+    noBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    document.getElementById('yes').addEventListener('click', function(){
+      document.open();
+      document.write(`<!DOCTYPE html>
+        <html>
+        <head>
+          <title></title>
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <style>
+            html,body{
+              margin:0;
+              height:100%;
+              background:#1b1a17;
+              display:flex;
+              align-items:center;
+              justify-content:center;
+              overflow:hidden;
+            }
+            .combo{
+              display:flex;
+              align-items:center;
+              justify-content:center;
+              font-size:clamp(6rem, 28vw, 14rem);
+              line-height:1;
+              user-select:none;
+            }
+            .combo span{ margin:0 0.05em; }
+          </style>
+        </head>
+        <body>
+          <div class="combo"><span>&#128053;</span><span>&#128405;</span></div>
+        </body>
+        </html>`);
+      document.close();
+    });
+  </script>
+
+</body>
+</html>
